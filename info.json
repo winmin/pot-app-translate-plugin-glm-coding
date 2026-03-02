@@ -1,0 +1,60 @@
+{
+  "id": "plugin.com.swing.glm-coding",
+  "plugin_type": "translate",
+  "icon": "glm-coding.svg",
+  "display": "GLM Coding",
+  "homepage": "https://github.com/WinMin/pot-app-translate-plugin-glm-coding",
+  "needs": [
+    {
+      "key": "model",
+      "display": "模型选择",
+      "type": "select",
+      "options": {
+        "glm-4-plus": "glm-4-plus",
+        "glm-4-air": "glm-4-air",
+        "glm-4-flash": "glm-4-flash",
+        "glm-4-flashx": "glm-4-flashx",
+        "glm-4-long": "glm-4-long"
+      },
+      "default": "glm-4-flash"
+    },
+    {
+      "key": "apiKey",
+      "display": "API密钥",
+      "type": "input"
+    },
+    {
+      "key": "customUrl",
+      "display": "自定义API地址(可选)",
+      "type": "input"
+    }
+  ],
+  "language": {
+    "auto": "auto",
+    "zh_cn": "zh",
+    "zh_tw": "zh_HANT",
+    "en": "en",
+    "ja": "ja",
+    "ko": "ko",
+    "fr": "fr",
+    "es": "es",
+    "ru": "ru",
+    "de": "de",
+    "it": "it",
+    "tr": "tr",
+    "pt_pt": "pt",
+    "pt_br": "pt",
+    "vi": "vi",
+    "id": "id",
+    "th": "th",
+    "ms": "ms",
+    "ar": "ar",
+    "hi": "hi",
+    "mn_cy": "mn",
+    "mn_mo": "mn",
+    "km": "km",
+    "nb_no": "no",
+    "nn_no": "no",
+    "fa": "fa"
+  }
+}

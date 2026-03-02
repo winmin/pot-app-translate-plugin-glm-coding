@@ -1,0 +1,37 @@
+name: Release Plugin
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package plugin
+        run: |
+          PLUGIN_ID=$(jq -r '.id' info.json)
+          zip "${PLUGIN_ID}.potext" main.js info.json glm-coding.svg
+
+      - name: Delete old latest release
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest Release
+          body: |
+            Auto-release from commit `${{ github.sha }}`
+
+            ## 安装方式
+            下载 `.potext` 文件，在 Pot 应用中导入即可。
+          files: "*.potext"
